@@ -1,6 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      {
+        // Unlisted client plan pages: static HTML in public/plans, served without the .html
+        source: '/plans/:slug',
+        destination: '/plans/:slug.html',
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/plans/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
