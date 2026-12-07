@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Common Table Weekend Build Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a navy band with the summary, then a contents rail beside one reading column of sections. */
+:root {
+  --navy: #121a4b;
+  --gold: #f9aa02;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #0e2235;
+  --muted: #4d5870;
+  --line: #dadfe9;
+  --accent: #1f3aa8;
+  --tint: #e8ecfa;
+  --ask: #8a5a00;
+  --ask-tint: #fff3d6;
+  --hold: #9b1c1c;
+  --hold-tint: #fde8e8;
+  --done: #166534;
+  --done-tint: #dcfce7;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191b21; --surface: #13151a; --ink: #f1f4f9; --muted: #b3bccb; --line: #32363f;
+    --accent: #9db1ff; --tint: #1d2440; --ask: #fbbf24; --ask-tint: #32260c;
+    --hold: #f87171; --hold-tint: #371616; --done: #4ade80; --done-tint: #142d1e;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191b21; --surface: #13151a; --ink: #f1f4f9; --muted: #b3bccb; --line: #32363f;
+  --accent: #9db1ff; --tint: #1d2440; --ask: #fbbf24; --ask-tint: #32260c;
+  --hold: #f87171; --hold-tint: #371616; --done: #4ade80; --done-tint: #142d1e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.band { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+.band-in { max-width: 1120px; margin: 0 auto; padding: 36px 20px 30px; }
+.eyebrow { margin: 0 0 8px; color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 0 0 12px; text-wrap: balance; }
+.band p.lede { margin: 0; max-width: 64ch; color: #dfe4f5; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.facts li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px 16px; }
+.facts b { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; color: #fff; }
+.facts span { font-size: 15px; color: #dfe4f5; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; }
+nav.toc { position: sticky; top: 16px; align-self: start; font-size: 15px; }
+nav.toc p { margin: 0 0 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+nav.toc a { display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+nav.toc a:hover { background: var(--tint); }
+main { min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+section { scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-size: 27px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.sub { color: var(--muted); margin-bottom: 16px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 5px; }
+
+.note { border: 1px solid var(--line); border-left: 5px solid var(--gold); background: var(--surface); border-radius: 10px; padding: 16px 18px; }
+.note p:last-child { margin-bottom: 0; }
+
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.area h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.area .where { font-weight: 400; font-size: 14px; color: var(--muted); }
+.area ul { font-size: 16px; }
+.wide { grid-column: 1 / -1; }
+
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pill.ask { background: var(--ask-tint); color: var(--ask); }
+.pill.hold { background: var(--hold-tint); color: var(--hold); }
+.pill.done { background: var(--done-tint); color: var(--done); }
+.pill.new { background: var(--tint); color: var(--accent); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+tbody th { font-weight: 700; width: 30%; }
+td.now { color: var(--muted); width: 28%; }
+
+.burn { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.burn svg { width: 100%; height: auto; display: block; }
+.burn .cap { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  nav.toc { position: static; }
+  nav.toc ol { flex-direction: row; flex-wrap: wrap; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .areas, .two, .burn { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="band-in">
+    <p class="eyebrow">Common Table · for the ACM data team</p>
+    <h1>What was built this weekend</h1>
+    <p class="lede">December 5 to 7, 2026. Common Table is the shared client database being built to replace ClientTrack. This page lists what is now in the product, what we guessed and need you to correct, and what is still waiting.</p>
+    <ul class="facts">
+      <li><b>10</b><span>areas of the product added or extended</span></li>
+      <li><b>669</b><span>scripted checks passing</span></li>
+      <li><b>13</b><span>ministries loaded with ZIP codes and service areas</span></li>
+      <li><b>0</b><span>real client records. Made-up data only.</span></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#status">Where things stand</a></li>
+      <li><a href="#built">What was built</a></li>
+      <li><a href="#funds">Funds burn down</a></li>
+      <li><a href="#questions">Questions for you</a></li>
+      <li><a href="#privacy">Privacy safeguards</a></li>
+      <li><a href="#waiting">Not built yet</a></li>
+      <li><a href="#checked">How it was checked</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="status">
+      <h2>Where things stand</h2>
+      <div class="note">
+        <p><strong>Everything in the product today is made-up data.</strong> No real client record will be loaded until the data sharing agreement between ACM, Catholic Charities and MADE180 is signed. The made-up households, services, requests and awards can be removed in one step before real data goes in.</p>
+        <p>The product is running on AWS with sign-in by invitation only. Email notices and scheduled jobs are switched off for now.</p>
+      </div>
+    </section>
+
+    <section id="built">
+      <h2>What was built</h2>
+      <p class="sub">Grouped the way the menu is grouped. Items marked <span class="pill ask">Starting point</span> use wording or numbers we chose to get going. They are yours to change.</p>
+      <div class="areas">
+        <article class="area">
+          <h3>Clients and households <span class="where">Clients</span></h3>
+          <ul>
+            <li>Search finds close spellings and marks them "Similar name". Birth dates with two-digit years work.</li>
+            <li>A client already on file can join a household, and a person who left can move back in. Nothing is overwritten; each change has a date.</li>
+            <li>A client's page is now in tabs: Overview, Household, Services, Needs, Referrals, Notes and documents, Record.</li>
+            <li>Documents have a type, can be downloaded, and every opening is logged.</li>
+            <li>Reminders on a client's page: income review due, details not updated in a long time, back after a long time away. <span class="pill ask">Starting point</span></li>
+            <li>A one-page client summary to print.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Pantry days <span class="where">Check in</span></h3>
+          <ul>
+            <li>Choose one service, find each person by name or by scanning their card, and record the service with one tap.</li>
+            <li>Client cards with a barcode, printed from the client's page.</li>
+            <li>The system refuses a second check-in for the same household and service on the same day.</li>
+            <li>It shows when the household last had the service, and says when the household's ZIP code belongs to another ministry. That is a notice, not a block.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Services and their value <span class="where">Clients, Lists</span></h3>
+          <ul>
+            <li>Funding sources on a service must add up to the total, to the cent.</li>
+            <li>Administrators set what one unit of a service is worth, optionally by household size, and a ministry can have its own figure.</li>
+            <li>Services can be counted in dollars, count, minutes, hours or pounds.</li>
+            <li>Area median income sits beside percent of poverty on each income review. <span class="pill ask">Starting point</span></li>
+            <li>Every list under Lists can be put in the order you want with up and down arrows.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Requests and referrals <span class="where">Referrals</span></h3>
+          <ul>
+            <li>Ministries can refer a client to each other, and the sender is told when it is decided.</li>
+            <li>Staff can refer someone who is not on file yet.</li>
+            <li>Every request gets a number such as 2026-0042, an urgency, and a reason when declined. <span class="pill ask">Starting point</span></li>
+            <li>Each ministry has its own link to the public request and referral forms.</li>
+            <li>A referring agency is matched to the resource directory, so reports can show where referrals come from.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Resource directory and referrals out <span class="where">Referrals</span></h3>
+          <ul>
+            <li>One list of places to send someone: a copy of SLCM's directory, resources ACM adds itself, and treatment facilities looked up live from SAMHSA.</li>
+            <li>Staff can suggest a resource or report a problem; an administrator reads each one before it goes to SLCM.</li>
+            <li>Referrals out: send a client to a place, set a follow-up date, and close with an outcome. <span class="pill ask">Starting point</span></li>
+            <li>Screening for social needs, with needs that lead straight to matching resources. Safety answers are private to the person who asked and administrators.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Day-to-day case work <span class="where">My work, Clients</span></h3>
+          <ul>
+            <li><strong>Case notes:</strong> a full note page with title, type and tags, a library that searches every note, and a kept history when a note is changed.</li>
+            <li><strong>Tasks:</strong> a person's own list, shared lists anyone can take from, and tasks on a client's page.</li>
+            <li><strong>Call log:</strong> brief contacts with a client or a person waiting on a request. A next step becomes a task.</li>
+            <li><strong>Planner:</strong> visits planned with a client, shown as a month or a list. Recording the service closes the visit.</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>The map <span class="where">Header, Settings, Reports</span></h3>
+          <ul>
+            <li>Each ministry's service area and the Metro council districts are copied from the public map layers.</li>
+            <li>A public request goes to the ministry whose area holds the address, even when the sender chose another. The request's page says why.</li>
+            <li>A Map button in the header shows the areas on a street map and finds one address at a time, with the ministry's office, phone, and food and financial assistance notes. Nothing typed there is saved.</li>
+            <li>Every service keeps its council district, and Reports has "By council district".</li>
+          </ul>
+        </article>
+        <article class="area">
+          <h3>Reports <span class="where">Numbers and records</span></h3>
+          <ul>
+            <li>Filters by dates, ministry, service or group, funding source and ZIP codes. "Last six months" is now one of the date choices.</li>
+            <li>Who was served, by head of household, everyone in the household, or the person named. Age groups can be your own cut-offs.</li>
+            <li>How often people came, where requests and referrals come from, referrals out, needs found, contacts, and how soon people heard from us.</li>
+            <li>An administrator can download everything: clients, households, addresses, services, notes and income reviews. Each download is logged.</li>
+          </ul>
+        </article>
+        <article class="area wide">
+          <h3>Dashboard and look <span class="where">Every page</span></h3>
+          <div class="two">
+            <ul>
+              <li>The product has its name, Common Table, and its own mark: a round table with thirteen chairs and one place left open.</li>
+              <li>Light and dark mode, chosen in the header.</li>
+              <li>The menu is in short groups, navy for the full height of the page.</li>
+              <li>All tools opens as a wide window with a search.</li>
+            </ul>
+            <ul>
+              <li>The dashboard opens on "Needs attention": requests waiting, follow-ups due, income reviews due, and your tasks.</li>
+              <li>Figures follow the dates and the ministry you choose, with a chart of services by group.</li>
+              <li>Each person can arrange their own dashboard; an administrator sets what people start on. <span class="pill ask">Starting point</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="funds">
+      <h2>Funds burn down <span class="pill new">New Monday morning</span></h2>
+      <p class="sub">A first version, built with made-up awards so you have something real to react to.</p>
+      <div class="burn">
+        <div>
+          <p>An administrator enters an award: a funding source, an amount, and the first and last day it covers. It can be one ministry's share. The Funds page then shows, for each award:</p>
+          <ul>
+            <li>what was awarded, what has been spent, and what is left</li>
+            <li>the share of the money used beside the share of the time gone</li>
+            <li>whether, at the pace so far, it runs out early, lasts, or leaves a quarter or more unspent</li>
+          </ul>
+          <p style="margin-top:12px">Spent is worked out from the funding sources staff already enter on services. Nothing extra is typed. Spending that is not recorded as a service is not counted yet.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 300 150" role="img" aria-label="Illustration: a dashed line falls evenly from the full award to zero across the year. A solid line falls faster and reaches zero about two thirds of the way through.">
+            <line x1="30" y1="130" x2="290" y2="130" stroke="var(--line)" stroke-width="1"/>
+            <line x1="30" y1="14" x2="30" y2="130" stroke="var(--line)" stroke-width="1"/>
+            <line x1="30" y1="14" x2="290" y2="130" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <polyline points="30,14 70,38 110,58 150,92 180,112" fill="none" stroke="var(--hold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="180" y1="112" x2="204" y2="130" stroke="var(--hold)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <circle cx="180" cy="112" r="5" fill="var(--hold)"/>
+            <text x="34" y="12" font-size="11" fill="var(--muted)" font-family="Public Sans, sans-serif">Awarded</text>
+            <text x="30" y="146" font-size="11" fill="var(--muted)" font-family="Public Sans, sans-serif">First day</text>
+            <text x="290" y="146" font-size="11" fill="var(--muted)" text-anchor="end" font-family="Public Sans, sans-serif">Last day</text>
+            <text x="188" y="106" font-size="11" fill="var(--ink)" font-family="Public Sans, sans-serif">Today</text>
+          </svg>
+          <p class="cap">An illustration, not real figures. Dashed: the award spent evenly. Solid: an award being spent faster than that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions for you</h2>
+      <p class="sub">These are places where we made a choice to keep building. Each one is a setting or a list, so your answer can be applied without rebuilding anything.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">What it is set to now</th><th scope="col">What we need</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Intake choice lists</th><td class="now">A generic starting set</td><td>ACM's own wording for gender, race, benefits, relationship and the rest.</td></tr>
+            <tr><th scope="row">Fiscal year</th><td class="now">Starts in July</td><td>The month ACM's fiscal year begins.</td></tr>
+            <tr><th scope="row">Income bands in reports</th><td class="now">Our own bands; 30, 50 and 80 percent of area median income</td><td>The bands your funders ask for.</td></tr>
+            <tr><th scope="row">"Last six months"</th><td class="now">The six months ending today</td><td>Confirm, or tell us if you meant six whole calendar months.</td></tr>
+            <tr><th scope="row">Reminders</th><td class="now">Income review every 12 months; details stale at 12; away for 6</td><td>The intervals you want, or which to turn off.</td></tr>
+            <tr><th scope="row">Request urgency and decline reasons</th><td class="now">Today, This week, When you can; a short list of reasons</td><td>Your wording.</td></tr>
+            <tr><th scope="row">Referral statuses and outcomes</th><td class="now">Sent, contacted, scheduled, closed; met, unmet, unreachable, declined</td><td>Whether these match how you track a referral.</td></tr>
+            <tr><th scope="row">Note types and tags</th><td class="now">A short general list</td><td>The kinds of note your staff write.</td></tr>
+            <tr><th scope="row">The map decides the ministry</th><td class="now">The address wins over what the sender chose</td><td>Confirm this is the rule for every ministry.</td></tr>
+            <tr><th scope="row">Council districts</th><td class="now">One of Louisville Metro's public district layers</td><td>Which district map is the current one for your reporting.</td></tr>
+            <tr><th scope="row">Screening questions</th><td class="now">Our own wording on the usual social needs topics. Not a validated tool.</td><td>Whether you want a published instrument, and which.</td></tr>
+            <tr><th scope="row">Dashboard starting views</th><td class="now">Front desk, Director, Administrator, Everything</td><td>The roles you actually have and what each should see first.</td></tr>
+            <tr><th scope="row">Funds: who holds the money</th><td class="now">Either all ministries together or one ministry's share</td><td>Which sources have a cap, their dates, and how they are split.</td></tr>
+            <tr><th scope="row">Funds: spending outside services</th><td class="now">Not counted</td><td>Whether grant money is spent in ways not recorded as a client's service. If so we add a way to enter it.</td></tr>
+            <tr><th scope="row">Funds: who sees balances</th><td class="now">Everyone signed in</td><td>Everyone, directors, or administrators only. And whether a spent source should warn or block.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy safeguards</h2>
+      <div class="two">
+        <div class="area">
+          <h3>Inside the product</h3>
+          <ul>
+            <li>Only the last four digits of a Social Security number are stored.</li>
+            <li>Nothing is deleted. Records are archived, voided or retired, with who did it and when.</li>
+            <li>Every change is written to an audit log that names what changed, never the values. Opening a client's page, a document or the printed summary is logged too.</li>
+            <li>Only administrators archive clients, void services, merge duplicates, or download lists that name people.</li>
+          </ul>
+        </div>
+        <div class="area">
+          <h3>What leaves the product</h3>
+          <ul>
+            <li><strong>Address lookup:</strong> the street, city, state and ZIP code go to Google to place an address on the map. Never a name or an id. Whether Google will sign an agreement covering this is not settled, and it must be before real data.</li>
+            <li><strong>SLCM's directory:</strong> nothing about a client is ever sent. Only resource details an administrator has read.</li>
+            <li><strong>SAMHSA:</strong> only a fixed map point for Louisville and a kind of treatment.</li>
+            <li>A referral out is recorded here only. Nothing is sent to the place.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="waiting">
+      <h2>Not built yet</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">What it waits on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Import from ClientTrack</th><td><span class="pill hold">Waiting</span></td><td>The signed data sharing agreement, and an export to work from.</td></tr>
+            <tr><th scope="row">Full Social Security numbers</th><td><span class="pill hold">Waiting</span></td><td>ACM's decision on who may see them. It needs its own encryption before it is added.</td></tr>
+            <tr><th scope="row">Ministry lead and volunteer roles</th><td><span class="pill hold">Waiting</span></td><td>What each role may see and do. Today the roles are administrator, member and read-only.</td></tr>
+            <tr><th scope="row">Whether Catholic Charities uses this system</th><td><span class="pill hold">Undecided</span></td><td>The product is named so it can be shared. Nothing is built that assumes either answer.</td></tr>
+            <tr><th scope="row">Email notices and scheduled jobs</th><td><span class="pill ask">Switched off</span></td><td>A sender address and a go-ahead. Notices are recorded in the product meanwhile.</td></tr>
+            <tr><th scope="row">A web address of its own</th><td><span class="pill ask">Not set</span></td><td>The name ACM wants people to type.</td></tr>
+            <tr><th scope="row">Warning on the service form when a fund is nearly spent</th><td><span class="pill ask">Next</span></td><td>Your answers to the Funds questions above.</td></tr>
+            <tr><th scope="row">Care plans, a care team view, program boards, a basic needs score, a budget form</th><td><span class="pill hold">On hold</span></td><td>A conversation with SLCM about how these should work with their case management.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checked">
+      <h2>How it was checked</h2>
+      <div class="two">
+        <div class="area">
+          <h3><span class="pill done">Checked</span></h3>
+          <ul>
+            <li>669 scripted checks run against a test copy with made-up data. They cover each feature as an administrator, a staff member, a read-only person, a person from another organization, and someone signed out.</li>
+            <li>Every change was type-checked and built before it was saved.</li>
+            <li>New screens were looked at in light and dark on a desktop-width screen.</li>
+          </ul>
+        </div>
+        <div class="area">
+          <h3><span class="pill ask">Not yet checked</span></h3>
+          <ul>
+            <li>Phone-width layout for the changes made on the last day.</li>
+            <li>The food and financial assistance notes against ACM's real map layer.</li>
+            <li>Anything with real staff using it. Your team's first pass will find things the scripts cannot.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Prepared by MADE180 on December 7, 2026. The Help page inside Common Table has step-by-step instructions for every feature listed here.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
