@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery house software feature guide</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="What the Recovery House Management System does today and how each module is used.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one readable column of prose sections; modules as a two-column grid of plain cards grouped by area, with a sticky chip row for jumping between areas. */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --ink:#14211c; --muted:#56655f; --line:#dbe3df;
+  --accent:#0a8f5b; --accent-soft:#e3f5ec; --pro:#e8ecf3; --pro-ink:#33415c; --addon:#fdf0d5; --addon-ink:#7a4b00;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1714; --surface:#17211d; --ink:#e7efeb; --muted:#9fb0a8; --line:#2a3832;
+    --accent:#3ecf8e; --accent-soft:#143526; --pro:#243044; --pro-ink:#c3cee3; --addon:#3d2f10; --addon-ink:#f3cf85;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --surface:#17211d; --ink:#e7efeb; --muted:#9fb0a8; --line:#2a3832;
+  --accent:#3ecf8e; --accent-soft:#143526; --pro:#243044; --pro-ink:#c3cee3; --addon:#3d2f10; --addon-ink:#f3cf85;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(34px,6vw,54px)/1.05 var(--display);margin:0 0 18px;text-wrap:balance;max-width:16ch}
+.lede{font-size:20px;max-width:62ch;margin:0 0 12px}
+.sub{color:var(--muted);max-width:66ch;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:44px 0 8px;scroll-margin-top:56px}
+h2{font:700 28px/1.15 var(--display);margin:0 0 8px;text-wrap:balance}
+.intro{color:var(--muted);max-width:66ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-width:0}
+.card h3{font:700 19px/1.25 var(--display);margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card p{margin:0 0 10px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:16px}
+.card li{margin:3px 0}
+.card li::marker{color:var(--accent)}
+.tag{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.pro{background:var(--pro);color:var(--pro-ink)}
+.tag.addon{background:var(--addon);color:var(--addon-ink)}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.roles div{border-top:3px solid var(--accent);padding-top:12px}
+.roles h3{font:700 18px/1.2 var(--display);margin:0 0 4px}
+.roles p{margin:0;color:var(--muted);font-size:16px}
+ol.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;counter-reset:s}
+ol.journey li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--muted)}
+ol.journey li::before{content:counter(s);display:block;font:700 22px/1 var(--display);color:var(--accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
+ol.journey b{display:block;color:var(--ink);font:700 16px/1.25 var(--display);margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted);margin:14px 0 0}
+.key span{display:inline-flex;align-items:center;gap:6px}
+ul.plain{margin:0;padding-left:20px;max-width:72ch}
+ul.plain li{margin:8px 0}
+ul.plain li::marker{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:8px 40px}
+footer{margin-top:48px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Feature and module guide · December 2026</p>
+    <h1>Recovery House Management System</h1>
+    <p class="lede">One system for running recovery residences, from the first phone call about a bed to follow-up after someone leaves.</p>
+    <p class="sub">It is built for operators with one house or many. Staff use it on a phone, tablet or computer. Residents get their own mobile portal. This guide describes what the software does today and how each part is used.</p>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#who">Who uses it</a>
+    <a href="#journey">Resident journey</a>
+    <a href="#intake">Intake and housing</a>
+    <a href="#daily">Daily operations</a>
+    <a href="#recovery">Recovery and compliance</a>
+    <a href="#team">Team and facility</a>
+    <a href="#money">Money</a>
+    <a href="#workspace">Workspace</a>
+    <a href="#portal">Resident portal</a>
+    <a href="#records">Access and records</a>
+    <a href="#limits">Good to know</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="who">
+  <h2>Who uses it</h2>
+  <p class="intro">Each person sees what their job needs. Access is set per person and can be limited to certain houses.</p>
+  <div class="roles">
+    <div><h3>Owner</h3><p>Sees every house, the business books, and the reports a funder or certifying body asks for.</p></div>
+    <div><h3>Admin</h3><p>Runs the program across houses: intake decisions, billing, compliance, and the records behind them.</p></div>
+    <div><h3>House manager</h3><p>Runs the house day to day, mostly from a phone: check-ins, testing, notes, passes and incidents.</p></div>
+    <div><h3>Resident</h3><p>Uses a separate mobile portal to pay rent, message staff, sign forms, ask for passes and track their own recovery.</p></div>
+  </div>
+</section>
+
+<section id="journey">
+  <h2>The resident journey</h2>
+  <p class="intro">The modules follow a person through the program. Information entered at one step carries to the next, so nothing is typed twice.</p>
+  <ol class="journey">
+    <li><b>Inquiry</b>Someone calls or is referred. Staff log the contact and follow up.</li>
+    <li><b>Application</b>They apply online or with staff. Staff review, then accept, deny or waitlist.</li>
+    <li><b>Move-in</b>A bed is assigned, agreements are signed, rent is set up, portal access is turned on.</li>
+    <li><b>Residency</b>Check-ins, meetings, testing, notes, payments and recovery goals are recorded as they happen.</li>
+    <li><b>Discharge</b>Outcome, reason and destination are recorded. The balance is settled and the bed opens.</li>
+    <li><b>Alumni</b>Follow-ups at set intervals for people who agreed. A returning resident keeps their old record.</li>
+  </ol>
+  <div class="key">
+    <span><i class="tag">Core</i> in every plan</span>
+    <span><i class="tag pro">Pro</i> in the Pro plan</span>
+    <span><i class="tag addon">Add-on</i> switched on per organization</span>
+  </div>
+</section>
+
+<section id="intake">
+  <h2>Intake and housing</h2>
+  <p class="intro">Fill beds, know who is in each one, and keep one record per resident.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Referrals and Inquiries <i class="tag pro">Pro</i></h3>
+      <p>Track everyone who asks about a bed before they apply, and the organizations that send them.</p>
+      <ul>
+        <li>Log an inquiry with only a name, record each call or visit, and set a follow-up date.</li>
+        <li>Start the application from the inquiry. Name, phone, email and referral source carry across.</li>
+        <li>Keep a directory of courts, treatment providers and other partners, with how many people each sent and how many were admitted.</li>
+        <li>Record referrals you make out to other services, and close inquiries with a reason.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Applications and Waitlist <i class="tag">Core</i></h3>
+      <p>A full online application that applicants can fill in without an account, and a queue for staff to review.</p>
+      <ul>
+        <li>Three ways in: a public link for your organization, an emailed invitation, or in person with staff.</li>
+        <li>The form saves as it goes, so an applicant can stop and come back.</li>
+        <li>Answers that deserve a conversation are flagged for the reviewer.</li>
+        <li>Accept, deny with a reason, or waitlist. Medications disclosed here land on the resident's record.</li>
+        <li>The waitlist keeps people in order. Hold a bed for the person at the top, then admit them into it.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Houses <i class="tag">Core</i></h3>
+      <p>Your properties, and the rooms and beds inside them. Occupancy, billing and per-house reports all read from this.</p>
+      <ul>
+        <li>Add any number of houses, each with its rooms and beds.</li>
+        <li>Name beds the way staff say them out loud.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Occupancy <i class="tag">Core</i></h3>
+      <p>A bed map across every house: who is in each bed and what is open.</p>
+      <ul>
+        <li>Assign, move or release a resident by choosing a bed.</li>
+        <li>See who owes rent, who is arriving and leaving, the next open bed and average length of stay.</li>
+        <li>A bed frees up on its own when its resident is discharged.</li>
+        <li>Optional public bed page for referral partners. It shows open beds by house and never shows anything about a person.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Residents <i class="tag">Core</i></h3>
+      <p>Every current and former resident. Each record gathers everything about that person in tabs.</p>
+      <ul>
+        <li>Overview with onboarding checklist, emergency contacts and portal access.</li>
+        <li>A timeline of notes, rounds, tests, warnings, payments and bed moves, newest first.</li>
+        <li>Documents, signed releases of information, forms, to-dos, passes, ledger and reminders sent.</li>
+        <li>Your own tags, such as Veteran or Needs ID, with saved filters for the list.</li>
+        <li>Records are kept after discharge and stay searchable.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Alumni <i class="tag pro">Pro</i></h3>
+      <p>Stay in touch after discharge and bring people back on their existing record.</p>
+      <ul>
+        <li>Follow-ups fall due at 30, 90, 180 and 365 days, or a schedule you set, for people who agreed to contact.</li>
+        <li>Record whether you reached them, how, and what they told you.</li>
+        <li>Mark someone do not contact, with a reason.</li>
+        <li>Start a return: the old record becomes active again with its history intact.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="daily">
+  <h2>Daily operations</h2>
+  <p class="intro">The work of running a house, recorded as it happens and designed for a phone.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Daily Log <i class="tag">Core</i></h3>
+      <p>The house manager's home base for the shift.</p>
+      <ul>
+        <li>Resident check-ins and curfew violations. Residents can also check in from the portal.</li>
+        <li>House meetings with attendance.</li>
+        <li>Chore assignments.</li>
+        <li>Visitor log, including visitors who were not authorized.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Front Desk and Kiosk <i class="tag">Core</i></h3>
+      <p>A tablet by the front door for sign-in and sign-out, and a staff view of who is in the building.</p>
+      <ul>
+        <li>Visitors enter their name and purpose, accept your visitor rules and sign.</li>
+        <li>Residents sign out, sign back in and check in to house meetings with a private PIN.</li>
+        <li>The tablet never shows a list of residents or visitors.</li>
+        <li>Staff see visitors on site and residents who are out or later than expected.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Notes and Rounds <i class="tag">Core</i></h3>
+      <p>Shift notes, safety rounds and notes about a resident or a house, in one place.</p>
+      <ul>
+        <li>Templates make sure the same questions are answered every time.</li>
+        <li>On a round, mark each resident seen, not seen or away. Houses with an overdue round are flagged.</li>
+        <li>Supervisors review and sign off notes.</li>
+        <li>A submitted note cannot be changed. Corrections are added and the original stays on file.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>To-dos and Calendar <i class="tag">Core</i></h3>
+      <p>One list of what needs doing, who is doing it and when, plus a shared calendar.</p>
+      <ul>
+        <li>Give a to-do to a person or the whole team, about a resident, a house or neither.</li>
+        <li>Checklist templates, such as New resident first week, add every step at once.</li>
+        <li>Repeating to-dos come back daily, weekly or monthly.</li>
+        <li>Calendar events can be shown to staff only, a house's residents or one resident.</li>
+        <li>To-dos set for a resident appear in their portal.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Passes and Overnights <i class="tag pro">Pro</i></h3>
+      <p>Requests to be away from the house, from the ask to the return.</p>
+      <ul>
+        <li>Residents ask from the portal. Staff approve with conditions or deny with a reason.</li>
+        <li>Staff record check-out and return. Overdue returns are counted at the top of the page.</li>
+        <li>House rules: notice required, longest pass, nights away per month, and a wait before a first overnight.</li>
+        <li>Optional check-in while away, with location only if the resident allows it.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Drug Testing <i class="tag">Core</i></h3>
+      <p>Shows who is due for a test and keeps every test on record.</p>
+      <ul>
+        <li>A queue of residents due and overdue.</li>
+        <li>Set up your own panels and what each one screens for.</li>
+        <li>Test one resident or a whole group in one sitting.</li>
+        <li>Resident and tester sign the result on the staff device.</li>
+        <li>Random testing by house rule. Each draw is recorded so it can be checked later, with a fairness report.</li>
+        <li>A positive or refused result files a written warning. A positive also opens a relapse evaluation.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Medications <i class="tag">Core</i></h3>
+      <p>A record of the medication residents take themselves. Staff observe and record. They do not give medication.</p>
+      <ul>
+        <li>Dose log: observed taken, reported taken, refused, missed, held or not in house.</li>
+        <li>Running counts for medication held in the locked box. A count that does not match is flagged.</li>
+        <li>Disposal log with a required witness.</li>
+        <li>Medication incidents, reviewed and closed.</li>
+        <li>Allergies for each resident, including a recorded no known allergies.</li>
+        <li>A medication pass view lists every dose due in a house at a time of day.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Warnings and Incidents <i class="tag">Core</i></h3>
+      <p>The accountability record for the house.</p>
+      <ul>
+        <li>Written warnings with the resident's signature.</li>
+        <li>Incident reports for injuries, police contact, property damage and similar events.</li>
+        <li>Grievances, filed by staff or by residents from the portal, worked through to resolved.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Relapse Protocol <i class="tag">Core</i></h3>
+      <p>A structured record of the response to a return to use or an overdose.</p>
+      <ul>
+        <li>What happened and the immediate response.</li>
+        <li>Narcan use, logged every time.</li>
+        <li>Who was notified and the decision reached.</li>
+        <li>Signed by two different staff members.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Discharges <i class="tag">Core</i></h3>
+      <p>Ending a residency with the facts funders ask about.</p>
+      <ul>
+        <li>Outcome type, reason, and next level of care or destination.</li>
+        <li>Final balance settled, including any deposit held.</li>
+        <li>The bed returns to available.</li>
+        <li>Record whether the person agreed to follow-up contact.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="recovery">
+  <h2>Recovery and compliance</h2>
+  <p class="intro">Show progress beyond abstinence, and keep the paperwork a certifying body expects.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Recovery Capital <i class="tag">Core</i></h3>
+      <p>Track each resident's progress and plan.</p>
+      <ul>
+        <li>Employment, education, treatment, support meetings, community connections and legal status.</li>
+        <li>A scored recovery check-in (the published BARC-10 questionnaire), repeated every 30 or 90 days and charted over time.</li>
+        <li>Recovery plans with goals and steps, signed by the resident and staff, with every version kept.</li>
+        <li>House-level averages, hidden when too few residents have a result to protect privacy.</li>
+        <li>Optional private journal for residents. Staff see an entry only if the resident shares it.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Forms and Agreements <i class="tag pro">Pro</i></h3>
+      <p>Build your own forms, give them out and collect signatures.</p>
+      <ul>
+        <li>Start from a built-in template, such as a house rules agreement, or a blank page.</li>
+        <li>Assign to chosen residents, a whole house or a staff member.</li>
+        <li>Signed in person on a staff device or by the resident in the portal, drawn or typed. Staff can countersign.</li>
+        <li>Each finished form keeps the exact wording agreed to and a signed PDF.</li>
+        <li>Forms can come round again on a schedule, and choices can carry a score.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Compliance <i class="tag pro">Pro</i></h3>
+      <p>Your organization's certification and licensing records.</p>
+      <ul>
+        <li>Certifications with expiry dates, highlighted as they approach.</li>
+        <li>Inspections, findings and corrective actions tracked to closure.</li>
+        <li>Policy versions, so you can show which was in effect when.</li>
+        <li>A NARR standards crosswalk that lists each item beside the evidence you hold, and builds an evidence pack as a PDF and spreadsheet.</li>
+      </ul>
+      <p class="note">The crosswalk shows what evidence exists and what is missing. It does not decide whether a standard is met. The product is not affiliated with or endorsed by NARR.</p>
+    </article>
+  </div>
+</section>
+
+<section id="team">
+  <h2>Team and facility</h2>
+  <p class="intro">Staff schedules, the buildings, and the practical help you give residents.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Staffing <i class="tag pro">Pro</i></h3>
+      <p>Who works when, and what it costs.</p>
+      <ul>
+        <li>Staff profiles and credentials.</li>
+        <li>Shift schedule and shift swap requests.</li>
+        <li>Time clock, with corrections by an admin.</li>
+        <li>Hours and labor cost reporting.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Maintenance <i class="tag">Core</i></h3>
+      <p>Work orders for your properties and a vendor list.</p>
+      <ul>
+        <li>Residents submit requests from the portal. Staff can add their own.</li>
+        <li>Set priority and assign to a staff member or vendor.</li>
+        <li>Record the fix and close the request.</li>
+        <li>Admins are alerted when a request has been open too long.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Resource Log <i class="tag pro">Pro</i></h3>
+      <p>A record of help given to residents, counted by funding source for grant reports.</p>
+      <ul>
+        <li>Rides: purpose, who was on board, mileage and cost.</li>
+        <li>Items given, such as hygiene kits, bus passes and work gear, with their value.</li>
+        <li>Your vehicles, with registration, insurance and inspection reminders.</li>
+        <li>Totals for rides, people served, items and value over any dates.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="money">
+  <h2>Money</h2>
+  <p class="intro">What residents owe, how the business is doing, and where the two are kept apart.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Resident Billing <i class="tag">Core</i></h3>
+      <p>Rent, fees and payments for every resident, with a ledger as the record of each balance.</p>
+      <ul>
+        <li>Rent schedules post charges weekly, every two weeks or monthly.</li>
+        <li>Card and bank payments through Stripe, paid straight to your bank. Cash and checks are recorded by staff.</li>
+        <li>Residents pay in the portal, in full or in part, and can choose autopay if you offer it.</li>
+        <li>Optional late fees, prorated rent and deposits held apart from the balance.</li>
+        <li>Split rent with other payers, such as family, a court or an agency, each with their own statement.</li>
+        <li>Receipts, statements, refunds and an aging view of who is behind and by how long.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Business Finance <i class="tag pro">Pro</i></h3>
+      <p>The operating books for the business itself, separate from resident balances.</p>
+      <ul>
+        <li>Record income and expenses by category.</li>
+        <li>Profit and loss, and transaction detail.</li>
+        <li>Export to Excel, CSV or a QuickBooks import file for your bookkeeper.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Insurance Billing <i class="tag addon">Add-on</i></h3>
+      <p>Bill a payer a daily residential rate for nights a resident stayed.</p>
+      <ul>
+        <li>Set up payers and the rate and codes in each contract.</li>
+        <li>Record each resident's coverage.</li>
+        <li>Create claims and claim files for the Waystar clearinghouse.</li>
+      </ul>
+      <p class="note">This add-on is new and has not yet been used with a live clearinghouse account. It covers the residential daily rate only, not clinical or peer support services.</p>
+    </article>
+  </div>
+</section>
+
+<section id="workspace">
+  <h2>Workspace</h2>
+  <p class="intro">The tools every team member touches each day.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Dashboard <i class="tag">Core</i></h3>
+      <p>The first screen after signing in.</p>
+      <ul>
+        <li>Occupancy, outstanding balances, recent activity and items needing attention.</li>
+        <li>Shortcuts to the most common tasks.</li>
+        <li>Shows only what each person's access allows.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Messages <i class="tag">Core</i></h3>
+      <p>Team messaging inside the system, and a line between residents and staff.</p>
+      <ul>
+        <li>Channels, private channels and direct messages.</li>
+        <li>Mentions, reactions, read state and search.</li>
+        <li>Residents message staff from the portal and see only their own conversation.</li>
+        <li>Messages are kept, and edits keep the earlier version.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Resident Reminders <i class="tag">Core</i></h3>
+      <p>Choose what residents are reminded about, how, and when.</p>
+      <ul>
+        <li>Curfew, rent coming due or overdue, a test due, a meeting or event, a form waiting, a to-do due.</li>
+        <li>Sent in the portal, by email, by text message or as a phone notification.</li>
+        <li>A resident gets email, texts or phone notifications only if they agreed to each one.</li>
+        <li>Texts never name the house or the subject. Quiet hours hold reminders overnight.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Reports and Trends <i class="tag">Core</i></h3>
+      <p>Reports for month end, funders and referral partners.</p>
+      <ul>
+        <li>Resident roster, occupancy, drug testing, application pipeline, referral sources and incidents.</li>
+        <li>Resident ledger, aging, profit and loss, and staff hours.</li>
+        <li>Filter by dates, house and status. Export to Excel or CSV.</li>
+        <li>Trends: month-by-month charts of occupancy, length of stay, move-ins and discharges, collections, positive test rate, incidents and attendance.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>AI Assistance <i class="tag addon">Add-on</i></h3>
+      <p>Optional help that is off until an owner or admin turns it on.</p>
+      <ul>
+        <li>Ask questions about your own records in plain words, such as who is overdue on rent at one house.</li>
+        <li>The assistant only reads. It cannot change, send or delete anything, and it names the records each answer came from.</li>
+        <li>Dictate a note or incident report and correct the text.</li>
+        <li>Turn a few lines into a draft note or report for staff to review. Nothing is saved until a person saves it.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="portal">
+  <h2>The resident portal</h2>
+  <p class="intro">A mobile app for residents, separate from the staff side. Staff turn access on for each resident, who signs in with their own email. Residents only ever see their own information.</p>
+  <div class="cols">
+    <ul class="plain">
+      <li><b>Home.</b> Balance, status and the daily check-in.</li>
+      <li><b>Pay.</b> See charges, pay rent in full or in part, manage a card or bank account, turn on autopay.</li>
+      <li><b>Messages.</b> Write to house staff.</li>
+      <li><b>Requests.</b> Submit a maintenance request or a grievance.</li>
+      <li><b>Passes.</b> Ask for a day pass or overnight, see the decision, and check in while away.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>Forms.</b> Fill in and sign agreements, and open signed copies.</li>
+      <li><b>To-dos, calendar and chores.</b> See what is expected and mark things done.</li>
+      <li><b>My recovery.</b> Answer the recovery check-in, see the signed plan and tick off steps, keep a private journal.</li>
+      <li><b>Results and medications.</b> Their own test results and medication list, if your organization chooses to share them.</li>
+      <li><b>Reminders.</b> Choose email, text or phone notifications, and see recent reminders.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="records">
+  <h2>Access, setup and record keeping</h2>
+  <p class="intro">The parts that keep records trustworthy and make it practical to get started.</p>
+  <div class="cols">
+    <ul class="plain">
+      <li><b>Roles and access levels.</b> Owner, admin and house manager, with access that can be tailored and limited to certain houses.</li>
+      <li><b>Audit log.</b> Changes to resident records are logged with who made them and when. Owners and admins can read the log.</li>
+      <li><b>Records that stand.</b> Submitted notes, signed forms and logged doses cannot be edited. A correction is added beside the original.</li>
+      <li><b>Private documents.</b> Uploaded files sit in private storage and open through short-lived links.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>Import your data.</b> Bring in houses and beds, residents and opening balances from spreadsheets.</li>
+      <li><b>Works on a phone.</b> Staff and residents can add it to their home screen like an app.</li>
+      <li><b>Several organizations.</b> Each organization's data is kept apart. A person who works for more than one can switch between them.</li>
+      <li><b>Built-in help.</b> A help center covers every module with steps, tips and common questions.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Good to know</h2>
+  <p class="intro">What the software does not do today, so there are no surprises.</p>
+  <div class="cols">
+    <ul class="plain">
+      <li>It is not a clinical record. There is no treatment charting, prescribing or medication orders.</li>
+      <li>Staff make the contact with applicants, partners and alumni. The system records it. It does not notify an applicant of a denial.</li>
+      <li>Most staff alerts appear inside the app. Urgent matters still need a call.</li>
+      <li>Email, text message and phone notifications to residents are each set up for an organization before they send, and each needs the resident's agreement.</li>
+      <li>Residents need an email address to use the portal.</li>
+    </ul>
+    <ul class="plain">
+      <li>QuickBooks is supported by file export. There is no live sync.</li>
+      <li>The calendar does not connect to Google or Outlook.</li>
+      <li>Reports are run on demand. They are not emailed on a schedule.</li>
+      <li>The resource log records what was given. It does not count stock on the shelf.</li>
+      <li>A hand-off of discharge outcomes to an outside outcomes tracking system is not connected yet.</li>
+      <li>The software is in English only.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Recovery House Management System. Feature guide, December 2026. Features and plans may change.</div>
+</footer>
+</body>
+</html>
