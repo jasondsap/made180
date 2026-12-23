@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lowcountry Veterans Home: SSG Fox Program Platform Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column with a sticky section list on wide screens; tables and phase cards carry the detail. */
+:root{
+  --bg:#f4f6f7; --surface:#ffffff; --ink:#16242b; --muted:#56666e; --line:#d5dde0;
+  --accent:#0b5d6b; --accent-soft:#e0eef0; --warn:#8a5200; --warn-soft:#fbefd9;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181c; --surface:#18232a; --ink:#e6eef0; --muted:#9fb0b7; --line:#2c3b43;
+    --accent:#6cc4d2; --accent-soft:#1c343a; --warn:#f0c074; --warn-soft:#3a2d14;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:24px;align-self:start;font-size:14px}
+nav p{margin:0 0 8px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--accent);text-decoration:underline}
+main{min-width:0;display:flex;flex-direction:column;gap:44px}
+header h1{font-family:var(--font-display);font-size:40px;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+h2{font-family:var(--font-display);font-size:26px;line-height:1.2;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul,ol.q{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin-bottom:5px}
+section{scroll-margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.fact b{display:block;font-family:var(--font-display);font-size:26px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.fact span{font-size:13px;color:var(--muted)}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.phases{display:grid;gap:14px}
+.phase{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:18px 20px}
+.phase h3{margin:0 0 2px;font-family:var(--font-display);font-size:20px}
+.phase .when{font-size:13px;color:var(--muted);margin-bottom:10px}
+.phase ul{margin:0}
+.note{background:var(--warn-soft);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:8px;padding:14px 18px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.q{background:var(--warn-soft);color:var(--warn)}
+.small{font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:20px}
+  nav{position:static}
+  nav ol{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sections">
+  <p>Sections</p>
+  <ol>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#understand">What we understand</a></li>
+    <li><a href="#track">What the platform must track</a></li>
+    <li><a href="#report">What must be reported</a></li>
+    <li><a href="#fit">What exists today</a></li>
+    <li><a href="#plan">Proposed plan</a></li>
+    <li><a href="#safeguards">Safeguards</a></li>
+    <li><a href="#questions">Questions for you</a></li>
+    <li><a href="#notincluded">Not included</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header>
+  <h1>Lowcountry Veterans Home: SSG Fox Program Platform Plan</h1>
+  <p>What we understand about the program, how we propose to support it on Peer Support Studio, and what we need from you before we can commit to a build. Prepared by MADE180, December 22, 2026. Draft for discussion.</p>
+</header>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p>Your new program is funded by VA's Staff Sergeant Parker Gordon Fox Suicide Prevention Grant Program. The grant asks you to find Veterans at risk of suicide, screen them, connect them to VA care, and support them with case management and help with urgent needs. It also asks for a complete, auditable file on every participant.</p>
+  <p>Peer Support Studio, our case management platform, already covers the general parts of that file: the participant record, intake, signed documents, service plans, case notes, referrals, partner tracking and capped financial assistance. The parts that are specific to this grant would be new work, and we describe them below in five phases.</p>
+  <p>This plan is built from the six documents you shared and from VA's public materials. We have not yet seen your grant agreement or VA's own forms, so some of what follows is our best reading. The questions near the end are the ones that decide the scope.</p>
+  <div class="facts">
+    <div class="fact"><b>$300,000</b><span>award shown on VA's fiscal year 2027 list</span></div>
+    <div class="fact"><b>3</b><span>counties served: Berkeley, Charleston, Dorchester</span></div>
+    <div class="fact"><b>1 year</b><span>grant period that began September 30, 2026</span></div>
+    <div class="fact"><b>3</b><span>national performance targets VA measures</span></div>
+  </div>
+  <p class="small" style="margin-top:10px">Award amount, counties and dates are from VA's public award list and funding notice. Please correct anything that differs from your agreement.</p>
+</section>
+
+<section id="understand">
+  <h2>What we understand about the program</h2>
+  <h3>Who can be served</h3>
+  <p>A person is eligible when three things are documented before services begin:</p>
+  <ul>
+    <li><b>Military status.</b> A Veteran, or a former or current service member in one of the categories the law names. VA's SQUARES lookup is the starting point; a DD-214, VA ID card or similar document is the backup.</li>
+    <li><b>Risk factors.</b> At least one psychosocial risk factor in the past 30 days, such as mental health or substance use challenges, chronic pain, homelessness, unemployment, a recent loss, legal or financial trouble, or a prior attempt.</li>
+    <li><b>Suicide risk screen.</b> VA's version of the Columbia screener, with a result of at least low risk.</li>
+  </ul>
+  <p>Family members can be served while the Veteran is enrolled. People who are not eligible must be told why and referred elsewhere.</p>
+  <div class="note"><p>VA's eligibility session noted that the criteria change in January 2027. We would build the rules so they can be changed without rebuilding the system.</p></div>
+
+  <h3>What the grant pays for</h3>
+  <p>Every grantee must provide baseline mental health screening. Beyond that, VA approves a specific set of services for each grantee from this list: outreach, education, emergency clinical services, case management, peer support, help obtaining VA benefits, help with other public benefits and urgent needs, and other approved approaches. We do not yet know which of these your agreement approves.</p>
+
+  <h3>How VA measures the program</h3>
+  <ul>
+    <li>40% of the people served have no VA connection, ever or in the past year, at intake.</li>
+    <li>75% of the people served are referred to VA.</li>
+    <li>85% of those who complete services improve in at least one area: suicide risk, mental health, wellbeing, social support or financial stability.</li>
+    <li>The number of eligible people served, against the number in your application.</li>
+  </ul>
+</section>
+
+<section id="track">
+  <h2>What the platform must track</h2>
+  <p>This is the case file VA reviews on a monitoring visit, plus the records the regulation requires. Records are kept at least three years.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Record</th><th>When</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><b>Eligibility</b></td><td>Before services</td><td>Military verification, risk factors, Columbia screen result, the decision, who made it and when</td></tr>
+      <tr><td><b>Intake</b></td><td>Before services</td><td>Demographics, contact and emergency contact, military service, VA health care status</td></tr>
+      <tr><td><b>Baseline screening</b></td><td>At enrollment and again at exit</td><td>PHQ-9, social support, socio-economic status and wellbeing questionnaires</td></tr>
+      <tr><td><b>Notices and signed documents</b></td><td>Before services</td><td>VA funding notice, program agreement, grievance procedure, releases of information</td></tr>
+      <tr><td><b>Service plan</b></td><td>After the baseline screening</td><td>Goals written with the participant, based on the screening</td></tr>
+      <tr><td><b>Services and case notes</b></td><td>Ongoing</td><td>What was provided, how, for how long, toward which goal</td></tr>
+      <tr><td><b>Referrals</b></td><td>Ongoing</td><td>Referrals to VA as warm handoffs, referrals elsewhere, declined referrals and what was offered instead</td></tr>
+      <tr><td><b>VA registration request</b></td><td>At enrollment, and if later found ineligible</td><td>The Hannon 201(n) form to the VA medical center</td></tr>
+      <tr><td><b>Coordinator notification</b></td><td>When suicidal behavior in the past 90 days is reported</td><td>Notice to the local VA Suicide Prevention Coordinator, or the documented exception</td></tr>
+      <tr><td><b>Payments for participants</b></td><td>Each payment</td><td>Vendor, category, amount, receipt, the need it met. $750 per participant per year for general assistance; $5,000 per family per federal fiscal year for child care; always paid to a third party</td></tr>
+      <tr><td><b>Critical incidents</b></td><td>Reported to VA within 48 hours</td><td>What happened, who was involved, actions taken, follow-up</td></tr>
+      <tr><td><b>Exit</b></td><td>At exit</td><td>Exit screening, satisfaction survey offered, exit checklist, any termination notice and review</td></tr>
+      <tr><td><b>Grievances</b></td><td>As they occur</td><td>The complaint, the review, the outcome</td></tr>
+      <tr><td><b>Outreach and education</b></td><td>Ongoing</td><td>Events, partners, attendance</td></tr>
+      <tr><td><b>Partners and vendors</b></td><td>Ongoing</td><td>VA contacts by role, community partners, agreements, vendor checks</td></tr>
+      <tr><td><b>Staff training</b></td><td>Yearly</td><td>VA S.A.V.E., Columbia screener training, incident response, peer specialist certification</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="report">
+  <h2>What must be reported</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Report</th><th>Goes to</th><th>How the platform helps</th></tr></thead>
+    <tbody>
+      <tr><td><b>Participant data</b>: screens, intake, services, referrals, status changes</td><td>VA's web-based Data Collection Tool</td><td>Shows what is ready to enter and what is still outstanding for each person</td></tr>
+      <tr><td><b>Outreach activity</b></td><td>VA's Data Collection Tool</td><td>A log of each event, ready to enter</td></tr>
+      <tr><td><b>Performance reports</b></td><td>VA's grants management system</td><td>Counts of people screened, enrolled, served and exited; services by type; the three national targets</td></tr>
+      <tr><td><b>Expenditure report</b></td><td>VA, after the grant year</td><td>Participant payments totaled by category</td></tr>
+      <tr><td><b>Critical incidents</b></td><td>VA's SSG Fox team</td><td>The incident record and a 48-hour clock</td></tr>
+      <tr><td><b>Monitoring visit</b></td><td>VA oversight staff</td><td>A check of each file for missing items before VA looks</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <p><b>You will still enter data in VA's tool.</b> VA requires its own Data Collection Tool for participant data, and we found no description of a way to upload into it. VA has also said grantees choose their own case management system. So the platform would be your system of record and your working tool, and it would make the VA entry faster, but it would not replace it. If VA confirms an upload option, we would build to it.</p>
+  </div>
+</section>
+
+<section id="fit">
+  <h2>What exists today and what would be new</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Participant record, documents, staff roles, activity history</td><td><span class="tag">In place</span></td><td>In daily use by other organizations</td></tr>
+      <tr><td>Signed documents</td><td><span class="tag">In place</span></td><td>Sign on screen or by a link sent to the participant. Your wording would be loaded</td></tr>
+      <tr><td>Service plans and goals, case notes, service log, tasks</td><td><span class="tag">In place</span></td><td></td></tr>
+      <tr><td>Referrals with outcomes, outside appointments, ride log</td><td><span class="tag">In place</span></td><td>Needs a warm-handoff record and a declined-referral reason</td></tr>
+      <tr><td>Partner directory with contacts and logged outreach</td><td><span class="tag">In place</span></td><td>Needs VA contact roles and agreement dates</td></tr>
+      <tr><td>Program enrollment, exit reasons, targets</td><td><span class="tag">In place</span></td><td></td></tr>
+      <tr><td>PHQ-9</td><td><span class="tag">In place</span></td><td></td></tr>
+      <tr><td>Financial assistance with approval, vendor and receipt</td><td><span class="tag q">Needs work</span></td><td>Needs the grant's caps by category and by family</td></tr>
+      <tr><td>Intake form</td><td><span class="tag q">Needs work</span></td><td>Needs a version that matches VA's intake</td></tr>
+      <tr><td>Eligibility checklist, risk factor form, Columbia screen with required next steps</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>Wellbeing, social support and socio-economic questionnaires; enrollment versus exit comparison</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>Family members linked to a Veteran's record</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>VA registration form, coordinator notifications, VA participant ID</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>Critical incidents, grievances, exit checklist, satisfaction survey tracking</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>Outreach and education events, staff training records</td><td><span class="tag q">New</span></td><td></td></tr>
+      <tr><td>VA data-entry list, grant reports, case file check</td><td><span class="tag q">New</span></td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>Proposed plan</h2>
+  <p>The phases follow the order in which the program needs each piece. We have not attached dates. Your grant year is already under way, so the first question below is how soon you need the first phase, and what you are using in the meantime.</p>
+  <div class="phases">
+    <div class="phase">
+      <h3>Phase 1: Set up and enroll</h3>
+      <div class="when">Everything needed to screen and enroll a Veteran correctly.</div>
+      <ul>
+        <li>Your organization, staff accounts and roles, and a practice copy with invented people for training</li>
+        <li>Your program agreement, grievance procedure, VA funding notice and releases, ready to sign</li>
+        <li>VA and community partner contacts</li>
+        <li>Intake matched to VA's form</li>
+        <li>Eligibility checklist: military verification, risk factors, Columbia screen, decision</li>
+        <li>The steps required for each screening result, with a supervisor alert for moderate and high results</li>
+        <li>Family members linked to the Veteran</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 2: Screen, plan and connect to VA</h3>
+      <div class="when">The baseline, the service plan and the VA handoff.</div>
+      <ul>
+        <li>The baseline questionnaires, completed in one sitting, before the service plan</li>
+        <li>The VA registration form filled from the record, with a log of when and how it was sent</li>
+        <li>Warm-handoff and declined-referral records</li>
+        <li>Suicide Prevention Coordinator notifications</li>
+        <li>Critical incident records with the 48-hour clock</li>
+        <li>A list of what still needs to be entered in VA's tool</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 3: Payments for participants</h3>
+      <div class="when">Before the first payment made on a participant's behalf.</div>
+      <ul>
+        <li>The grant's categories and caps, with the remaining amount shown before a payment is approved</li>
+        <li>Vendor records, including a W-9 on file</li>
+        <li>The statement required before paying for a ride</li>
+        <li>Monthly totals by category</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 4: Exit and participant rights</h3>
+      <div class="when">Before the first participant completes or leaves the program.</div>
+      <ul>
+        <li>Exit questionnaires and the comparison with enrollment</li>
+        <li>Exit checklist and satisfaction survey tracking</li>
+        <li>Termination notice and review steps</li>
+        <li>Grievance log</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 5: Outreach, reporting and monitoring</h3>
+      <div class="when">Before the first performance report and monitoring visit.</div>
+      <ul>
+        <li>Outreach and education event log</li>
+        <li>Grant report: people served, services, referrals, payments, and the three national targets</li>
+        <li>Case file check for each participant and for the whole program</li>
+        <li>Staff training and peer certification records</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="safeguards">
+  <h2>Safeguards</h2>
+  <ul>
+    <li><b>A screening is not a clinical assessment.</b> The platform records the screen and shows the required next steps and the Veterans Crisis Line (988, then press 1). It does not decide clinical risk.</li>
+    <li><b>Limited access.</b> We propose that all staff can record a screening and see the risk level for their own participants, and that detailed answers and program-wide lists are limited to supervisors. Each time a result is viewed, it is recorded.</li>
+    <li><b>No personal details by email.</b> Alerts say only that something needs attention and link into the platform, in line with VA's rule on unencrypted email.</li>
+    <li><b>Social Security numbers.</b> We propose leaving the number off the generated VA registration form so it can be given in person.</li>
+    <li><b>Security.</b> Peer Support Studio is used by organizations that handle health information. Data is encrypted, each organization's records are separate, sign-in can require two-step verification, and activity is logged.</li>
+  </ul>
+</section>
+
+<section id="questions">
+  <h2>Questions for you</h2>
+  <p>We need these answered before we can commit to a scope, a timeline and a price.</p>
+  <h3>The grant</h3>
+  <ol class="q">
+    <li>Can you share the grant agreement and your application? We need the approved services, the number of people you plan to serve, and the budget lines for participant payments.</li>
+    <li>Which services are approved? In particular, is emergency clinical treatment one of them?</li>
+    <li>Is this your first year in the program, and are services already under way?</li>
+  </ol>
+  <h3>VA's forms and tool</h3>
+  <ol class="q" start="4">
+    <li>Can you share VA's current forms: intake, risk factor form, Columbia screener, the baseline questionnaires, referral and status forms, exit checklist and critical incident form?</li>
+    <li>VA's 2023 guide lists five baseline questionnaires and its fiscal year 2027 notice lists four. Which set has VA given you?</li>
+    <li>Do you have access to VA's Data Collection Tool yet? Could you ask your VA liaison whether it accepts an upload from a case management system?</li>
+    <li>What has VA told you about the January 2027 eligibility change?</li>
+  </ol>
+  <h3>Your program</h3>
+  <ol class="q" start="8">
+    <li>Who will use the platform, in what roles? Who should be able to see screening results?</li>
+    <li>Will you serve residents of the home only, or Veterans across the three counties?</li>
+    <li>Will family members be enrolled from the start?</li>
+    <li>Which payment categories will you use (transportation, child care, food, housing, general assistance), and do you have your own limits beyond VA's?</li>
+    <li>Which VA medical center and which contacts do you work with, and how does it accept referrals?</li>
+    <li>Are your crisis, referral, grievance, termination and transportation policies written? The checklists in the platform should mirror them.</li>
+    <li>What does partner management need to cover for you beyond contacts, agreements, referrals and outreach?</li>
+  </ol>
+  <h3>Timing and scope</h3>
+  <ol class="q" start="15">
+    <li>What are you using for case records today, and is there anything to bring over?</li>
+    <li>When do you need Phase 1 in staff hands?</li>
+    <li>Should the transitional housing program (residents, beds, your other VA partnership) be part of this, now or later?</li>
+  </ol>
+</section>
+
+<section id="notincluded">
+  <h2>Not included in this plan</h2>
+  <ul>
+    <li>A direct connection to VA's Data Collection Tool, SQUARES or VA's grants management system. None is described as available.</li>
+    <li>Timesheets, payroll allocation and federal drawdowns. Those stay in your accounting system.</li>
+    <li>Bed and housing management for the transitional home.</li>
+    <li>Clinical documentation. The grant does not fund ongoing clinical care.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p>Provided by Lowcountry Veterans Home: SSG Fox SPGP Program Guide (version 2, July 2023); 38 CFR Part 78; Hannon Act 201(n) Registration and Enrollment Form; 2027 webinar summaries on participant eligibility and the referral landscape; 2 CFR Part 200.</p>
+  <p>Public VA materials read on December 22, 2026: <a href="https://www.mentalhealth.va.gov/ssgfox-grants/">SSG Fox SPGP program page</a>, the fiscal year 2027 Notice of Funding Opportunity (VA-FOX-SP-FY2027), the fiscal year 2027 awards list, and VA's questions and answers from its March 14, 2024 session.</p>
+  <p class="small">Prepared by MADE180. This page is unlisted and intended for Lowcountry Veterans Home.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
